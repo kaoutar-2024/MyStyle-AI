@@ -1,3 +1,1870 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5efe6"><link rel="manifest" href="manifest.json"><title>MyStyle AI</title><style>body{margin:0;background:#f5efe6;color:#594535;font:16px system-ui}main{max-width:700px;margin:auto;padding:20px}h1{font:italic 38px Georgia}section{background:#fffaf4;border-radius:20px;padding:18px;margin:16px 0}button,input,select{font:inherit;border:1px solid #d5c5b5;border-radius:12px;padding:10px;margin:4px;max-width:95%}button{background:#795e49;color:white}article{display:inline-block;width:130px;vertical-align:top;margin:5px}img{width:100%;height:140px;object-fit:contain;background:#eee4d7;border-radius:12px}small{display:block}nav{position:sticky;top:0;z-index:5;display:flex;overflow:auto;background:#f5efe6;padding:6px 0;gap:4px}nav button{white-space:nowrap;font-size:13px}section{scroll-margin-top:65px}article{position:relative}article input[type=color]{width:42px;padding:2px;height:28px}button:focus-visible{outline:3px solid #b79a7c}img{aspect-ratio:1;object-fit:contain} @media(max-width:400px){main{padding:12px}article{width:calc(50% - 12px)}}#outfit,#options section{display:flex;flex-wrap:wrap;gap:8px;align-items:start}#outfit article,#options article{flex:1 1 110px;max-width:180px;background:#f5efe6;padding:8px;border-radius:14px;box-sizing:border-box}#outfit article img,#options article img{background:#fffaf4;height:145px}#outfit article button{display:block;width:95%;font-size:13px}#options section{border:1px solid #e0d1c0}body{background:#f5efe6;color:#49392e}main{max-width:760px;padding:18px 16px 100px}.brand{padding:22px 12px 10px;text-align:center}.brand small{letter-spacing:.22em;font-size:10px;color:#806b57}.brand h1{font-size:48px;letter-spacing:-2px;margin:8px 0;font-weight:normal}.brand p{font-size:14px;color:#806b57}main>section{border:1px solid #e4d8c9;background:#fffcf7;box-shadow:0 6px 24px #62482d09;padding:18px;border-radius:24px}h2{font:normal 26px Georgia;margin:0 0 18px}button{border:0;background:#735a45;min-height:44px;padding:10px 15px}input,select{background:#fffdf9;color:#49392e;min-height:36px;box-sizing:border-box}input[type=checkbox]{min-height:auto;accent-color:#735a45}nav{position:fixed;top:auto;bottom:0;left:0;right:0;justify-content:center;padding:8px 6px calc(8px + env(safe-area-inset-bottom));background:#fffcf7;border-top:1px solid #e4d8c9;box-shadow:0 -4px 20px #62482d10;overflow-x:auto;justify-content:safe center}nav button{flex:0 0 auto;background:transparent;color:#735a45;margin:0;padding:6px 9px;font-size:11px;min-height:44px}nav button.active{background:#e9ddce;color:#49392e}nav button span{display:block;font-size:19px;line-height:22px}#closet{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}#closet article{width:auto;margin:0;min-width:0;padding:10px;border-radius:16px;background:#f5efe6}#closet select{width:100%;font-size:12px;margin:3px 0}#closet button{font-size:12px;padding:6px 10px}#language{display:block;margin:0 0 12px auto;background:#e9ddce;color:#49392e}#forecast{background:#eee3d5;padding:12px;border-radius:12px;font-size:14px}#forecast:empty{display:none}main>section[hidden]{display:none} @media(max-width:420px){nav{justify-content:flex-start}.brand h1{font-size:42px}}#closet article[hidden]{display:none}#wardrobeSearch{width:100%;margin:12px 0 4px}#palettePreview{display:flex;gap:6px;margin:8px 0}#palettePreview span{width:36px;height:36px;border-radius:9px;border:1px solid #d5c5b5}details{margin:10px 0;padding:10px;border:1px solid #e4d8c9;border-radius:12px}summary{cursor:pointer;font-size:14px;color:#735a45}#generate,#add{display:block;width:100%;max-width:100%;margin:12px 0;font-weight:600}nav button{padding:6px 5px;flex:1 0 auto}nav button span{font-size:18px}</style><main><header class="brand"><small>PERSONAL STYLE STUDIO</small><h1>MyStyle AI</h1><p id="tagline">Ton dressing, de nouvelles possibilités.</p></header><button id="language">English</button><section><h2 data-fr="Mon dressing" data-en="My wardrobe">Mon dressing</h2><details><summary>Optional photo tools</summary><label><input id="cutout" type="checkbox"> Fond uni / Plain background removal</label><button id="recognize">AI category / Catégorie IA</button><small id="aiStatus"></small><label><input id="aiCutout" type="checkbox"> AI background / Fond IA (beta)</label><small id="cutStatus"></small></details><input id="photos" type="file" accept="image/*" multiple><select id="category"></select><label><input type="checkbox" id="autoColor" checked> Auto color</label><details><summary>Optional clothing details</summary><select id="garmentStyle"><option value="any">Any style / Tous</option><option value="casual">Casual</option><option value="formal">Formal</option><option value="sport">Sport</option><option value="modest">Modest</option><option value="evening">Evening</option></select><select id="warmth"><option value="medium">Medium / Moyen</option><option value="light">Light / Léger</option><option value="warm">Warm / Chaud</option></select></details><input id="color" type="color" value="#b8a18a"><button id="add" data-fr="Ajouter" data-en="Add">Ajouter</button><input id="wardrobeSearch" placeholder="Search wardrobe"><select id="wardrobeFilter"><option value="">All categories</option></select><select id="availability"><option value="">All items</option><option value="clean">Available</option><option value="wash">Laundry</option></select><div id="closet"></div></section><section><h2 data-fr="Mon styliste" data-en="My stylist">Mon styliste</h2><input id="city" value="Agadir" placeholder="City / Ville"><button id="locate">GPS</button><button id="weather">Météo / Weather</button><p id="forecast"></p><select id="occasion"><option>Casual</option><option>University</option><option>Professional</option><option>Modest</option><option>Evening</option></select><label><input type="checkbox" id="rediscover" checked> Rediscover less-worn clothes</label><details><summary>More outfit options</summary><h3>Color studio</h3><select id="paletteMode"><option value="auto">Automatic harmony</option><option value="mono">Monochromatic</option><option value="complement">Complementary</option><option value="pastel">Pastel</option><option value="quiet">Quiet luxury</option><option value="earth">Earth tones</option></select><div id="palettePreview"></div></details><button id="generate" data-fr="Créer une tenue" data-en="Create outfit">Créer une tenue</button><div id="outfit"></div><button id="worn">Mark as worn today</button><button id="alternatives">3 outfits / 3 tenues</button><div id="options"></div></section><section><h2>Favoris / Favorites</h2><div id="favorites"></div></section><section><h2>Planning / Calendar</h2><input type="date" id="planDate"><button id="planSave">Planifier la tenue / Plan outfit</button><button id="week">Plan next 7 days</button><div id="plans"></div></section><section><h2>Voyage / Travel</h2><input id="tripCity" placeholder="Travel destination"><input id="tripStart" type="date"><small id="tripStatus"></small><input id="days" type="number" min="1" max="30" value="3"><button id="pack">Préparer / Pack</button><div id="packing"></div></section><section><h2>Statistiques / Statistics</h2><div id="stats"></div><h3>Most worn</h3><div id="usage"></div><h3>Rediscover your wardrobe</h3><div id="forgotten"></div><h3>Outfit history</h3><small>Latest 60 entries · Full history included in backup</small><div id="history"></div><button id="backup">Exporter / Export</button><input id="restore" type="file" accept=".json,application/json"></section></main><script>
-const $=id=>document.getElementById(id), cats=['Top','Bottom','Dress','Outerwear','Shoes','Hijab','Bag','Accessory'];$('category').innerHTML=cats.map(c=>'<option>'+c+'</option>').join('');let history=[],plans={},current=[];let db,items=[],favs=[],lang='fr',temp=21, rain=0, wind=0;const req=indexedDB.open('mystyle',1);req.onerror=()=>alert('Local storage unavailable. Try opening the app in Safari.');req.onupgradeneeded=()=>req.result.createObjectStore('data');req.onsuccess=()=>{db=req.result;let r=db.transaction('data').objectStore('data').get('wardrobe');r.onsuccess=()=>{items=r.result?.items||[];favs=r.result?.favs||[];plans=r.result?.plans||{};history=r.result?.history||[];render()}};function save(){if(!db)return;try{let tx=db.transaction('data','readwrite');tx.onerror=()=>alert('Could not save changes. Export a backup and check available storage.');tx.objectStore('data').put({items,favs,plans,history},'wardrobe')}catch{alert('Storage unavailable. Export a backup.')}}function card(x){let a=document.createElement('article'),im=document.createElement('img');im.src=x.photo;im.loading='lazy';im.decoding='async';im.alt=x.category;a.append(im,document.createTextNode(x.category));return a}function render(){$('closet').replaceChildren();items.forEach(x=>{let a=card(x),b=document.createElement('button');let edit=document.createElement('input');edit.type='color';edit.value=x.color;edit.onchange=()=>{x.color=edit.value;save();render()};a.append(edit);let wash=document.createElement('button');wash.textContent=x.wash?'✓ Clean':'Laundry';wash.onclick=()=>{x.wash=!x.wash;save();render()};a.append(wash);b.textContent='×';b.onclick=()=>{if(!confirm('Remove this clothing item?'))return;items=items.filter(y=>y.id!==x.id);save();render()};a.append(b);$('closet').append(a)});$('favorites').replaceChildren();favs.forEach(ids=>{let d=document.createElement('div');ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).forEach(x=>d.append(card(x)));$('favorites').append(d)})}async function detectColor(src){return new Promise(resolve=>{let im=new Image();im.onerror=()=>resolve($('color').value);im.onload=()=>{try{let c=document.createElement('canvas');c.width=c.height=48;let ctx=c.getContext('2d');ctx.drawImage(im,0,0,48,48);let d=ctx.getImageData(0,0,48,48).data,bins={};for(let y=10;y<38;y++)for(let x=10;x<38;x++){let i=(y*48+x)*4;if(d[i+3]<128)continue;let k=[d[i],d[i+1],d[i+2]].map(v=>Math.min(255,Math.round(v/32)*32)).join(',');bins[k]=(bins[k]||0)+1}let k=Object.keys(bins).sort((a,b)=>bins[b]-bins[a])[0];resolve(k?'#'+k.split(',').map(v=>Number(v).toString(16).padStart(2,'0')).join(''):$('color').value)}catch{resolve($('color').value)}};im.src=src})}function read(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}$('add').onclick=async()=>{if(!db)return;for(let f of $('photos').files){items.push({id:crypto.randomUUID(),photo:await smartPhoto(f),category:$('category').value,style:$('garmentStyle').value,warmth:$('warmth').value,color:$('autoColor').checked?await detectColor(await read(f)):$('color').value})}save();render();$('photos').value=''};$('language').onclick=()=>{lang=lang==='fr'?'en':'fr';document.documentElement.lang=lang;document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=e.dataset[lang]);$('language').textContent=lang==='fr'?'English':'Français'};$('weather').onclick=async()=>{try{let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent($('city').value)).then(r=>r.json());let p=g.results[0];let w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,precipitation,wind_speed_10m').then(r=>r.json());temp=w.current.temperature_2m;rain=w.current.precipitation;wind=w.current.wind_speed_10m;$('forecast').textContent=p.name+' · '+temp+'°C · Rain '+w.current.precipitation+' mm · Wind '+w.current.wind_speed_10m+' km/h'}catch(e){$('forecast').textContent='Weather unavailable'}};function rgb(c){return [1,3,5].map(i=>parseInt(c.slice(i,i+2),16))}function score(a,b){let x=rgb(a),y=rgb(b);let neutral=z=>Math.max(...z)-Math.min(...z)<35;let hue=z=>Math.atan2(Math.sqrt(3)*(z[1]-z[2]),2*z[0]-z[1]-z[2])*180/Math.PI;let diff=Math.abs(hue(x)-hue(y))%360;diff=Math.min(diff,360-diff);return neutral(x)||neutral(y)?1:Math.max(1-diff/90,.85-Math.abs(180-diff)/90,0)}$('generate').onclick=()=>{let pick=(c,base)=>items.filter(x=>x.category===c&&!x.wash).map(x=>({x,s:(base?score(base.color,x.color):0)+contextScore(x)+noveltyScore(x)+paletteScore(x,base)+Math.min(.45,favs.filter(ids=>ids.includes(x.id)).length*.09)+Math.random()*.6})).sort((a,b)=>b.s-a.s)[0]?.x;let top=pick('Top'),dress=pick('Dress'),base=top||dress;let chosen=(dress&&(!top||$('occasion').value==='Evening'||Math.random()<.3)?[dress]:[top,pick('Bottom',top)]).filter(Boolean);base=chosen[0];for(let c of [...(temp<19||rain>0||wind>25||$('occasion').value==='Professional'?['Outerwear']:[]),'Shoes','Hijab','Bag','Accessory']){let x=pick(c,base);if(x)chosen.push(x)}current=chosen.map(x=>x.id);$('outfit').replaceChildren();chosen.forEach(x=>$('outfit').append(card(x)));if(!chosen.length){$('outfit').textContent='Add clothes first';return}let b=document.createElement('button');b.textContent='♡ Favorite';b.onclick=()=>{favs.push(chosen.map(x=>x.id));save();render()};$('outfit').append(b)};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-const originalRender=render;render=function(){originalRender();$('plans').replaceChildren();for(let [date,ids] of Object.entries(plans).sort()){let d=document.createElement('div');d.append(document.createTextNode(date));ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).forEach(x=>d.append(card(x)));let b=document.createElement('button');b.textContent='×';b.onclick=()=>{delete plans[date];save();render()};d.append(b);$('plans').append(d)}$('stats').textContent=items.length+' items · '+items.filter(x=>x.wash).length+' laundry · '+favs.length+' favorites · '+Object.keys(plans).length+' planned days'};$('planSave').onclick=()=>{if(!current.length||!$('planDate').value)return;plans[$('planDate').value]=current.slice();save();render()};$('pack').onclick=()=>{let n=Math.max(1,Math.min(30,Number($('days').value)||1));let ids=new Set();for(let i=0;i<n;i++){$('generate').click();current.forEach(id=>ids.add(id))}$('packing').replaceChildren();for(let id of ids){let x=items.find(y=>y.id===id);if(x){let a=card(x),label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';label.append(check,' Packed');a.append(label);$('packing').append(a)}}};$('backup').onclick=()=>{let url=URL.createObjectURL(new Blob([JSON.stringify({items,favs,plans,history})],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='mystyle-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('restore').onchange=async()=>{try{let data=JSON.parse(await $('restore').files[0].text());if(!Array.isArray(data.items)||!data.items.every(x=>typeof x.id==='string'&&typeof x.photo==='string'&&x.photo.startsWith('data:image/')&&cats.includes(x.category)&&/^#[0-9a-f]{6}$/i.test(x.color)))throw Error();if(!confirm('Replace wardrobe with this backup?'))return;items=data.items;history=Array.isArray(data.history)?data.history.filter(h=>h&&typeof h.date==='string'&&Array.isArray(h.ids)):[];favs=Array.isArray(data.favs)?data.favs.filter(x=>Array.isArray(x)):[];plans=data.plans&&typeof data.plans==='object'?Object.fromEntries(Object.entries(data.plans).filter(([k,v])=>Array.isArray(v))):{};save();render()}catch{alert('Invalid backup')}};async function preparePhoto(f){let src=await read(f);return new Promise(resolve=>{let im=new Image();im.onerror=()=>resolve(src);im.onload=()=>{try{let c=document.createElement('canvas'),scale=Math.min(1,800/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));let ctx=c.getContext('2d');ctx.drawImage(im,0,0,c.width,c.height);if($('cutout').checked){let w=c.width,h=c.height,d=ctx.getImageData(0,0,w,h),p=d.data,base=[p[0],p[1],p[2]],seen=new Uint8Array(w*h),q=[];function add(x,y){if(x<0||y<0||x>=w||y>=h)return;let j=y*w+x;if(seen[j])return;seen[j]=1;let i=j*4;if(Math.hypot(p[i]-base[0],p[i+1]-base[1],p[i+2]-base[2])<45){p[i+3]=0;q.push(j)}}for(let x=0;x<w;x++){add(x,0);add(x,h-1)}for(let y=0;y<h;y++){add(0,y);add(w-1,y)}for(let k=0;k<q.length;k++){let j=q[k],x=j%w,y=Math.floor(j/w);add(x-1,y);add(x+1,y);add(x,y-1);add(x,y+1)}ctx.putImageData(d,0,0)}resolve(c.toDataURL($('cutout').checked?'image/png':'image/jpeg',.85))}catch{resolve(src)}};im.src=src})}$('alternatives').onclick=()=>{let out=$('options');out.replaceChildren();let seen=new Set();for(let i=0;i<30&&seen.size<3;i++){$('generate').click();let ids=current.slice(),key=ids.slice().sort().join(',');if(!ids.length||seen.has(key))continue;seen.add(key);let d=document.createElement('section');d.append(document.createTextNode('Look '+seen.size));ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).forEach(x=>d.append(card(x)));let b=document.createElement('button');b.textContent='Select';b.onclick=()=>{current=ids.slice();$('outfit').replaceChildren();ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).forEach(x=>$('outfit').append(card(x)))};d.append(b);out.append(d)}if(!seen.size)out.textContent='Add clothes first';};const translations=[['Mon dressing','My wardrobe'],['Mon styliste','My stylist'],['Planning','Calendar'],['Voyage','Travel'],['Statistiques','Statistics'],['Favoris','Favorites']];let sections=[...document.querySelectorAll('main>section')];let nav=document.createElement('nav');sections.forEach((sec,i)=>{sec.id='page'+i;let b=document.createElement('button');b.onclick=()=>sec.scrollIntoView({behavior:'smooth'});nav.append(b)});document.querySelector('main').insertBefore(nav,sections[0]);let labels={add:['Ajouter','Add'],weather:['Météo','Weather'],generate:['Créer une tenue','Create outfit'],alternatives:['3 tenues','3 outfits'],planSave:['Planifier la tenue','Plan outfit'],pack:['Préparer la valise','Pack suitcase'],backup:['Exporter la sauvegarde','Export backup']};let catFr=['Haut','Bas','Robe','Veste / manteau','Chaussures','Hijab','Sac','Accessoire'];function translate(){let i=lang==='fr'?0:1;sections.forEach((sec,j)=>{let t=translations[[0,1,5,2,3,4][j]];if(t){sec.querySelector('h2').textContent=t[i];nav.children[j].textContent=t[i]}});Object.entries(labels).forEach(([id,t])=>$(id).textContent=t[i]);[...$('category').options].forEach((o,j)=>{o.value=cats[j];o.textContent=i?cats[j]:catFr[j]});let occasions=['Décontracté','Université','Professionnel','Modest fashion','Soirée'];[...$('occasion').options].forEach((o,j)=>{o.value=['Casual','University','Professional','Modest','Evening'][j];o.textContent=i?o.value:occasions[j]});document.documentElement.lang=lang;$('language').textContent=i?'Français':'English';localStorage.setItem('mystyle-lang',lang)}lang=localStorage.getItem('mystyle-lang')==='en'?'en':'fr';$('language').onclick=()=>{lang=lang==='fr'?'en':'fr';translate();render()};translate();$('locate').onclick=()=>{if(!navigator.geolocation){alert('GPS unavailable');return}navigator.geolocation.getCurrentPosition(async p=>{try{let w=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.coords.latitude+'&longitude='+p.coords.longitude+'&current=temperature_2m,precipitation,wind_speed_10m').then(r=>r.json());temp=w.current.temperature_2m;rain=w.current.precipitation;wind=w.current.wind_speed_10m;$('forecast').textContent=(lang==='fr'?'Position actuelle':'Current location')+' · '+temp+'°C · '+rain+' mm · '+wind+' km/h'}catch{alert('Weather unavailable')}},()=>alert('Location permission unavailable'),{timeout:12000,maximumAge:300000})};function renderSelected(){let out=$('outfit');out.replaceChildren();current=current.filter(id=>items.some(x=>x.id===id&&!x.wash));current.forEach((id,index)=>{let x=items.find(y=>y.id===id),a=card(x),b=document.createElement('button');b.textContent=lang==='fr'?'Changer':'Swap';b.onclick=()=>{let choices=items.filter(y=>y.category===x.category&&!y.wash&&!current.includes(y.id));if(!choices.length){alert(lang==='fr'?'Aucune alternative disponible':'No alternative available');return}let other=current.map(i=>items.find(y=>y.id===i)).filter(y=>y&&y.id!==id);choices.sort((a,b)=>other.reduce((v,y)=>v+score(b.color,y.color)-score(a.color,y.color),0));current[index]=choices[0].id;renderSelected()};a.append(b);out.append(a)});if(current.length){let b=document.createElement('button');b.textContent=lang==='fr'?'♡ Enregistrer':'♡ Save favorite';b.onclick=()=>{if(!favs.some(ids=>ids.slice().sort().join(',')===current.slice().sort().join(','))){favs.push(current.slice());save();render()}};out.append(b)}}const generateOriginal=$('generate').onclick;$('generate').onclick=()=>{generateOriginal();renderSelected()};const optionsOriginal=$('alternatives').onclick;$('alternatives').onclick=()=>{optionsOriginal();$('options').querySelectorAll('button').forEach(b=>{let old=b.onclick;b.onclick=()=>{old();renderSelected()}})};function contextScore(x){let target={Casual:'casual',University:'casual',Professional:'formal',Modest:'modest',Evening:'evening'}[$('occasion').value];return (x.style===target?.65:0)+(temp<15&&x.warmth==='warm'?.55:temp>25&&x.warmth==='light'?.55:0)-(temp>25&&x.warmth==='warm'?.65:0)}const originalCard=card;card=function(x){let a=originalCard(x);if(x.style&&x.style!=='any'){let t=document.createElement('small');t.textContent=x.style;a.append(t)}return a};const renderBeforeTags=render;render=function(){renderBeforeTags();[...$('closet').children].forEach((a,i)=>{let x=items[i];if(!x)return;for(let [key,values] of [['category',cats],['style',['any','casual','formal','sport','modest','evening']],['warmth',['medium','light','warm']]]){let select=document.createElement('select');select.setAttribute('aria-label',key);values.forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;select.append(o)});select.value=x[key]||values[0];select.onchange=()=>{x[key]=select.value;save();render()};a.append(select)}})};let classifierPromise;async function recognizePhoto(file){if(!classifierPromise)classifierPromise=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2').then(async m=>{m.env.allowLocalModels=false;return m.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{dtype:'q8',device:'wasm'})}).catch(e=>{classifierPromise=null;throw e});let classifier=await classifierPromise;let src=await read(file);let labels=['a shirt or blouse or sweater','a pair of trousers or a skirt','a dress','a coat or jacket','a pair of shoes','a headscarf or hijab','a handbag','a fashion accessory'];let result=await classifier(src,labels);return {category:cats[labels.indexOf(result[0].label)],score:result[0].score}}$('recognize').onclick=async()=>{let file=$('photos').files[0],status=$('aiStatus');if(!file){status.textContent=lang==='fr'?'Sélectionne une photo.':'Select a photo first.';return}$('recognize').disabled=true;status.textContent=lang==='fr'?'Chargement du modèle IA (première utilisation potentiellement longue)…':'Loading AI model (first use may take a while)…';try{let r=await recognizePhoto(file);if(r.category){$('category').value=r.category;status.textContent=(lang==='fr'?'Suggestion : ':'Suggestion: ')+r.category+' · '+Math.round(r.score*100)+'%';}else throw Error('Unknown category')}catch(e){status.textContent=lang==='fr'?'IA indisponible. Choisis la catégorie manuellement.':'AI unavailable. Choose the category manually.'}finally{$('recognize').disabled=false}};let bgModule;async function smartPhoto(file){if(!$('aiCutout').checked)return preparePhoto(file);let status=$('cutStatus');status.textContent=lang==='fr'?'Détourage IA en cours…':'Removing background…';try{if(!bgModule)bgModule=import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm').catch(e=>{bgModule=null;throw e});let m=await bgModule;let blob=await m.removeBackground(file,{model:'isnet_quint8',device:'cpu'});let src=await compressCutout(blob);status.textContent=lang==='fr'?'Fond supprimé':'Background removed';return src}catch(e){status.textContent=lang==='fr'?'IA indisponible : photo conservée':'AI unavailable: original retained';return preparePhoto(file)}};let activePage=0;const navIcons=['♧','✧','♡','▦','▣','◷'];function showPage(i){activePage=i;sections.forEach((sec,j)=>{sec.hidden=j!==i;nav.children[j].classList.toggle('active',j===i);nav.children[j].setAttribute('aria-current',j===i?'page':'false')});window.scrollTo(0,0)}function decorateNav(){[...nav.children].forEach((b,i)=>{let label=b.textContent;b.replaceChildren();let icon=document.createElement('span');icon.textContent=navIcons[i];icon.setAttribute('aria-hidden','true');b.append(icon,document.createTextNode(label));b.onclick=()=>showPage(i)});$('tagline').textContent=lang==='fr'?'Ton dressing, de nouvelles possibilités.':'Your wardrobe, new possibilities.'}const translateBeforeDesign=translate;translate=function(){translateBeforeDesign();decorateNav()};decorateNav();showPage(0);lang='en';translate();$('language').hidden=true;$('language').style.display='none';$('cutout').parentElement.lastChild.textContent=' Plain background removal';$('aiCutout').parentElement.lastChild.textContent=' AI background removal (beta)';$('autoColor').parentElement.lastChild.textContent=' Automatic color';$('recognize').textContent='AI category';$('city').placeholder='Destination city';$('garmentStyle').options[0].textContent='Any style';['Medium','Light','Warm'].forEach((v,i)=>$('warmth').options[i].textContent=v);cats.forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;$('wardrobeFilter').append(o)});function filterWardrobe(){let q=$('wardrobeSearch').value.trim().toLowerCase(),cat=$('wardrobeFilter').value,a=$('availability').value;[...$('closet').children].forEach((el,i)=>{let x=items[i];if(!x)return;el.hidden=!!((cat&&x.category!==cat)||(a==='clean'&&x.wash)||(a==='wash'&&!x.wash)||(q&&![x.category,x.style,x.warmth,x.color].join(' ').toLowerCase().includes(q)))})}const renderBeforeSearch=render;render=function(){renderBeforeSearch();filterWardrobe()};$('wardrobeSearch').oninput=filterWardrobe;$('wardrobeFilter').onchange=filterWardrobe;$('availability').onchange=filterWardrobe;function localDay(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}const renderBeforeHistory=render;render=function(){renderBeforeHistory();let h=$('history'),u=$('usage');h.replaceChildren();u.replaceChildren();let counts={};history.forEach(entry=>entry.ids.forEach(id=>counts[id]=(counts[id]||0)+1));let ranked=items.slice().sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0));ranked.filter(x=>counts[x.id]).slice(0,6).forEach(x=>{let a=card(x),t=document.createElement('small');t.textContent='Worn '+counts[x.id]+' times';a.append(t);u.append(a)});if(!u.children.length)u.textContent='No outfits logged yet.';history.slice(-60).reverse().forEach(entry=>{let d=document.createElement('div');d.append(document.createTextNode(entry.date));entry.ids.map(id=>items.find(x=>x.id===id)).filter(Boolean).forEach(x=>d.append(card(x)));let b=document.createElement('button');b.textContent='Remove log';b.onclick=()=>{history=history.filter(x=>x!==entry);save();render()};d.append(b);h.append(d)});if(!history.length)h.textContent='Mark an outfit as worn to start your history.'};$('worn').onclick=()=>{if(!current.length){alert('Generate an outfit first.');return}let date=localDay(new Date()),ids=current.slice();if(history.some(x=>x.date===date&&x.ids.slice().sort().join(',')===ids.slice().sort().join(','))){alert('Already logged today.');return}history.push({date,ids});save();render();alert('Outfit logged.')};$('week').onclick=()=>{if(!items.some(x=>!x.wash)){alert('Add available clothes first.');return}let previous=current.slice();for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()+i);let day=localDay(d);if(plans[day])continue;$('generate').click();if(current.length)plans[day]=current.slice()}current=previous;renderSelected();save();render()};async function dailyForecast(city,start,n){let g=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city)).then(r=>r.json());if(!g.results?.length)throw Error('City not found');let p=g.results[0],end=new Date(start+'T12:00:00');end.setDate(end.getDate()+n-1);let q=new URLSearchParams({latitude:p.latitude,longitude:p.longitude,daily:'temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max',timezone:'auto',start_date:start,end_date:localDay(end)});let w=await fetch('https://api.open-meteo.com/v1/forecast?'+q).then(r=>r.json());if(!w.daily)throw Error('Forecast unavailable');return w.daily}async function planWithWeather(city,start,n,packing){let status=$('tripStatus'),old=[temp,rain,wind],previous=current.slice(),forecast=null;try{forecast=await dailyForecast(city,start,n)}catch{}let ids=new Set(),looks=[];try{for(let i=0;i<n;i++){let d=new Date(start+'T12:00:00');d.setDate(d.getDate()+i);let day=localDay(d);if(!packing&&plans[day])continue;let j=forecast?.time.indexOf(day)??-1;if(j>=0&&forecast.temperature_2m_max[j]!=null){temp=(forecast.temperature_2m_max[j]+forecast.temperature_2m_min[j])/2;rain=forecast.precipitation_sum[j]||0;wind=forecast.wind_speed_10m_max[j]||0}else{[temp,rain,wind]=old}$('generate').click();if(current.length){current.forEach(id=>ids.add(id));looks.push({day,ids:current.slice()});if(!packing)plans[day]=current.slice()}}if(packing){let out=$('packing');out.replaceChildren();let summary=document.createElement('p');summary.textContent=looks.length+' daily looks · '+ids.size+' unique items';out.append(summary);ids.forEach(id=>{let x=items.find(y=>y.id===id);if(!x)return;let a=card(x),label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';label.append(check,' Packed');a.append(label);out.append(a)});status.textContent=forecast?'Destination forecast used where available.':'Forecast unavailable; using current weather settings.'}else{save();alert(forecast?'Weekly plan created using daily forecasts where available.':'Weekly plan created using current weather settings.')}}finally{[temp,rain,wind]=old;current=previous;renderSelected();render()}}$('tripStart').value=localDay(new Date());$('pack').onclick=async()=>{let b=$('pack');b.disabled=true;try{await planWithWeather($('tripCity').value||$('city').value,$('tripStart').value||localDay(new Date()),Math.max(1,Math.min(30,Math.floor(Number($('days').value)||1))),true)}finally{b.disabled=false}};$('week').onclick=async()=>{let b=$('week');b.disabled=true;try{await planWithWeather($('city').value,localDay(new Date()),7,false)}finally{b.disabled=false}};function noveltyScore(x){if(!$('rediscover').checked)return 0;let recent=history.slice(-7).filter(h=>h.ids.includes(x.id)).length;let planned=Object.entries(plans).filter(([day,ids])=>day>=localDay(new Date())&&ids.includes(x.id)).length;return .35/(1+recent)-Math.min(.6,recent*.12+planned*.08)}const renderBeforeRediscover=render;render=function(){renderBeforeRediscover();let out=$('forgotten');out.replaceChildren();let counts=new Map();history.forEach(h=>h.ids.forEach(id=>counts.set(id,(counts.get(id)||0)+1)));let candidates=items.filter(x=>!x.wash).sort((a,b)=>(counts.get(a.id)||0)-(counts.get(b.id)||0)).slice(0,6);candidates.forEach(x=>{let a=card(x),t=document.createElement('small');t.textContent=(counts.get(x.id)||0)+' logged wears';a.append(t);out.append(a)});if(!candidates.length)out.textContent='Add clothes to discover more combinations.'};const paletteSets={pastel:['#e8bfc9','#d6cce7','#c1d9c3','#f4e5c3','#d1e3ee'],quiet:['#faf7f0','#d6c8b6','#a99a87','#514a42','#252525'],earth:['#e5d3b3','#b97b59','#8c9470','#6d7651','#74533c']};function paletteScore(x,base){let mode=$('paletteMode').value,a=rgb(x.color);if(paletteSets[mode]){let distance=Math.min(...paletteSets[mode].map(c=>Math.hypot(...rgb(c).map((v,i)=>v-a[i]))));return .8-distance/220}if(!base||mode==='auto')return 0;let b=rgb(base.color),h=z=>Math.atan2(Math.sqrt(3)*(z[1]-z[2]),2*z[0]-z[1]-z[2])*180/Math.PI;let d=Math.abs(h(a)-h(b))%360;d=Math.min(d,360-d);if(Math.max(...a)-Math.min(...a)<25||Math.max(...b)-Math.min(...b)<25)return .2;return mode==='mono'?.8-d/180:mode==='complement'?.8-Math.abs(180-d)/180:0}function paintPalette(){let out=$('palettePreview');out.replaceChildren();let mode=$('paletteMode').value,colors=paletteSets[mode]||current.map(id=>items.find(x=>x.id===id)?.color).filter(Boolean);colors.forEach(c=>{let b=document.createElement('span');b.style.background=c;b.title=c;b.setAttribute('aria-label',c);out.append(b)})}$('paletteMode').onchange=()=>{localStorage.setItem('mystyle-palette',$('paletteMode').value);paintPalette()};$('paletteMode').value=localStorage.getItem('mystyle-palette')||'auto';if(!$('paletteMode').value)$('paletteMode').value='auto';const renderPaletteSelected=renderSelected;renderSelected=function(){renderPaletteSelected();paintPalette()};paintPalette();[...nav.children].forEach((b,i)=>{b.lastChild.textContent=['Closet','Stylist','Saved','Plan','Travel','Stats'][i]});$('city').placeholder='City';$('planDate').value=localDay(new Date());async function compressCutout(blob){let src=await read(blob);return new Promise(resolve=>{let im=new Image();im.onerror=()=>resolve(src);im.onload=()=>{try{let c=document.createElement('canvas'),k=Math.min(1,800/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);let result=c.toDataURL('image/webp',.85);resolve(result.length<src.length?result:src)}catch{resolve(src)}};im.src=src})}const addBeforeGuard=$('add').onclick;$('add').onclick=async()=>{let b=$('add');if(!db){alert('Storage is not ready.');return}if(!$('photos').files.length){alert('Select a clothing photo first.');return}b.disabled=true;b.textContent='Adding…';try{await addBeforeGuard()}catch{alert('Could not finish importing photos. Please try again.');save();render()}finally{b.disabled=false;b.textContent='Add'}};</script></html>
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="theme-color" content="#f5efe6" /><link
+    rel="manifest"
+    href="manifest.json"
+  /><title>MyStyle AI</title
+  ><style>
+    body {
+      margin: 0;
+      background: #f5efe6;
+      color: #594535;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+    h1 {
+      font: italic 38px Georgia;
+    }
+    section {
+      background: #fffaf4;
+      border-radius: 20px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      border: 1px solid #d5c5b5;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 4px;
+      max-width: 95%;
+    }
+    button {
+      background: #795e49;
+      color: white;
+    }
+    article {
+      display: inline-block;
+      width: 130px;
+      vertical-align: top;
+      margin: 5px;
+    }
+    img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      background: #eee4d7;
+      border-radius: 12px;
+    }
+    small {
+      display: block;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      overflow: auto;
+      background: #f5efe6;
+      padding: 6px 0;
+      gap: 4px;
+    }
+    nav button {
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    section {
+      scroll-margin-top: 65px;
+    }
+    article {
+      position: relative;
+    }
+    article input[type="color"] {
+      width: 42px;
+      padding: 2px;
+      height: 28px;
+    }
+    button:focus-visible {
+      outline: 3px solid #b79a7c;
+    }
+    img {
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+    @media (max-width: 400px) {
+      main {
+        padding: 12px;
+      }
+      article {
+        width: calc(50% - 12px);
+      }
+    }
+    #outfit,
+    #options section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: start;
+    }
+    #outfit article,
+    #options article {
+      flex: 1 1 110px;
+      max-width: 180px;
+      background: #f5efe6;
+      padding: 8px;
+      border-radius: 14px;
+      box-sizing: border-box;
+    }
+    #outfit article img,
+    #options article img {
+      background: #fffaf4;
+      height: 145px;
+    }
+    #outfit article button {
+      display: block;
+      width: 95%;
+      font-size: 13px;
+    }
+    #options section {
+      border: 1px solid #e0d1c0;
+    }
+    body {
+      background: #f5efe6;
+      color: #49392e;
+    }
+    main {
+      max-width: 760px;
+      padding: 18px 16px 100px;
+    }
+    .brand {
+      padding: 22px 12px 10px;
+      text-align: center;
+    }
+    .brand small {
+      letter-spacing: 0.22em;
+      font-size: 10px;
+      color: #806b57;
+    }
+    .brand h1 {
+      font-size: 48px;
+      letter-spacing: -2px;
+      margin: 8px 0;
+      font-weight: normal;
+    }
+    .brand p {
+      font-size: 14px;
+      color: #806b57;
+    }
+    main > section {
+      border: 1px solid #e4d8c9;
+      background: #fffcf7;
+      box-shadow: 0 6px 24px #62482d09;
+      padding: 18px;
+      border-radius: 24px;
+    }
+    h2 {
+      font: normal 26px Georgia;
+      margin: 0 0 18px;
+    }
+    button {
+      border: 0;
+      background: #735a45;
+      min-height: 44px;
+      padding: 10px 15px;
+    }
+    input,
+    select {
+      background: #fffdf9;
+      color: #49392e;
+      min-height: 36px;
+      box-sizing: border-box;
+    }
+    input[type="checkbox"] {
+      min-height: auto;
+      accent-color: #735a45;
+    }
+    nav {
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      justify-content: center;
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      background: #fffcf7;
+      border-top: 1px solid #e4d8c9;
+      box-shadow: 0 -4px 20px #62482d10;
+      overflow-x: auto;
+      justify-content: safe center;
+    }
+    nav button {
+      flex: 0 0 auto;
+      background: transparent;
+      color: #735a45;
+      margin: 0;
+      padding: 6px 9px;
+      font-size: 11px;
+      min-height: 44px;
+    }
+    nav button.active {
+      background: #e9ddce;
+      color: #49392e;
+    }
+    nav button span {
+      display: block;
+      font-size: 19px;
+      line-height: 22px;
+    }
+    #closet {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+    }
+    #closet article {
+      width: auto;
+      margin: 0;
+      min-width: 0;
+      padding: 10px;
+      border-radius: 16px;
+      background: #f5efe6;
+    }
+    #closet select {
+      width: 100%;
+      font-size: 12px;
+      margin: 3px 0;
+    }
+    #closet button {
+      font-size: 12px;
+      padding: 6px 10px;
+    }
+    #language {
+      display: block;
+      margin: 0 0 12px auto;
+      background: #e9ddce;
+      color: #49392e;
+    }
+    #forecast {
+      background: #eee3d5;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+    #forecast:empty {
+      display: none;
+    }
+    main > section[hidden] {
+      display: none;
+    }
+    @media (max-width: 420px) {
+      nav {
+        justify-content: flex-start;
+      }
+      .brand h1 {
+        font-size: 42px;
+      }
+    }
+    #closet article[hidden] {
+      display: none;
+    }
+    #wardrobeSearch {
+      width: 100%;
+      margin: 12px 0 4px;
+    }
+    #palettePreview {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0;
+    }
+    #palettePreview span {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid #d5c5b5;
+    }
+    details {
+      margin: 10px 0;
+      padding: 10px;
+      border: 1px solid #e4d8c9;
+      border-radius: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 14px;
+      color: #735a45;
+    }
+    #generate,
+    #add {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      margin: 12px 0;
+      font-weight: 600;
+    }
+    nav button {
+      padding: 6px 5px;
+      flex: 1 0 auto;
+    }
+    nav button span {
+      font-size: 18px;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    #page0 label,
+    #page1 label {
+      display: block;
+      margin: 8px 0;
+    }
+    #color[hidden] {
+      display: none;
+    }
+    #outfit,
+    #weekStatus,
+    #tripStatus {
+      margin: 12px 0;
+    }
+    #closet:empty {
+      display: none;
+    }
+    #page0:not(:has(#closet article))
+      :is(#wardrobeFilter, #wardrobeSearch, #availability) {
+      display: none;
+    }
+    nav button {
+      min-width: 0;
+      flex: 1;
+      padding: 6px 1px;
+    }
+    #favorites > div,
+    #plans > div {
+      border-top: 1px solid #e4d8c9;
+      padding: 12px 0;
+    }
+    main {
+      padding-bottom: calc(100px + env(safe-area-inset-bottom));
+    }
+  </style>
+  <main>
+    <header class="brand">
+      <small>PERSONAL STYLE STUDIO</small>
+      <h1>MyStyle AI</h1>
+      <p id="tagline">Ton dressing, de nouvelles possibilités.</p>
+    </header>
+    <button hidden id="language">English</button>
+    <section>
+      <h2 data-fr="Mon dressing" data-en="My wardrobe">Mon dressing</h2>
+      <details>
+        <summary>Optional photo tools</summary>
+        <label
+          ><input id="cutout" type="checkbox" /> Fond uni / Plain background
+          removal</label
+        ><button id="recognize">AI category / Catégorie IA</button
+        ><small id="aiStatus"></small
+        ><label
+          ><input id="aiCutout" type="checkbox" /> AI background / Fond IA
+          (beta)</label
+        ><small id="cutStatus"></small>
+      </details>
+      <label
+        >Choose photos of one category<input
+          id="photos"
+          type="file"
+          accept="image/*"
+          multiple /></label
+      ><select id="category"></select
+      ><label
+        ><input type="checkbox" id="autoColor" checked /> Auto color</label
+      >
+      <details>
+        <summary>Optional clothing details</summary>
+        <select id="garmentStyle">
+          <option value="any">Any style / Tous</option>
+          <option value="casual">Casual</option>
+          <option value="formal">Formal</option>
+          <option value="sport">Sport</option>
+          <option value="modest">Modest</option>
+          <option value="evening">Evening</option></select
+        ><select id="warmth">
+          <option value="medium">Medium / Moyen</option>
+          <option value="light">Light / Léger</option>
+          <option value="warm">Warm / Chaud</option>
+        </select>
+      </details>
+      <input id="color" type="color" value="#b8a18a" /><button
+        id="add"
+        data-fr="Ajouter"
+        data-en="Add"
+      >
+        Ajouter</button
+      ><input id="wardrobeSearch" placeholder="Search wardrobe" /><select
+        id="wardrobeFilter"
+      >
+        <option value="">All categories</option></select
+      ><select id="availability">
+        <option value="">All items</option>
+        <option value="clean">Available</option>
+        <option value="wash">Laundry</option>
+      </select>
+      <div id="closet"></div>
+    </section>
+    <section>
+      <h2 data-fr="Mon styliste" data-en="My stylist">Mon styliste</h2>
+      <input id="city" value="Agadir" placeholder="City / Ville" /><button
+        id="locate"
+      >
+        GPS</button
+      ><button id="weather">Météo / Weather</button>
+      <p id="forecast"></p>
+      <select id="occasion">
+        <option>Casual</option>
+        <option>University</option>
+        <option>Professional</option>
+        <option>Modest</option>
+        <option>Evening</option></select
+      ><label
+        ><input type="checkbox" id="rediscover" checked /> Rediscover less-worn
+        clothes</label
+      >
+      <details>
+        <summary>More outfit options</summary>
+        <h3>Color studio</h3>
+        <select id="paletteMode">
+          <option value="auto">Automatic harmony</option>
+          <option value="mono">Monochromatic</option>
+          <option value="complement">Complementary</option>
+          <option value="pastel">Pastel</option>
+          <option value="quiet">Quiet luxury</option>
+          <option value="earth">Earth tones</option>
+        </select>
+        <div id="palettePreview"></div>
+      </details>
+      <button id="generate" data-fr="Créer une tenue" data-en="Create outfit">
+        Créer une tenue
+      </button>
+      <div id="outfit"></div>
+      <button id="worn">Mark as worn today</button
+      ><button id="alternatives">3 outfits / 3 tenues</button>
+      <div id="options"></div>
+    </section>
+    <section>
+      <h2>Favoris / Favorites</h2>
+      <div id="favorites"></div>
+    </section>
+    <section>
+      <h2>Planning / Calendar</h2>
+      <input type="date" id="planDate" /><button id="planSave">
+        Planifier la tenue / Plan outfit</button
+      ><button id="week">Plan next 7 days</button>
+      <div id="weekStatus" role="status"></div>
+      <div id="plans"></div>
+    </section>
+    <section>
+      <h2>Voyage / Travel</h2>
+      <input id="tripCity" placeholder="Travel destination" /><input
+        id="tripStart"
+        type="date"
+      /><small id="tripStatus"></small
+      ><label
+        >Days<input id="days" type="number" min="1" max="30" value="3" /></label
+      ><button id="pack">Préparer / Pack</button>
+      <div id="packing"></div>
+    </section>
+    <section>
+      <h2>Statistiques / Statistics</h2>
+      <small>MyStyle AI · 1.0</small>
+      <div id="stats"></div>
+      <h3>Most worn</h3>
+      <div id="usage"></div>
+      <h3>Rediscover your wardrobe</h3>
+      <div id="forgotten"></div>
+      <h3>Outfit history</h3>
+      <small>Latest 60 entries · Full history included in backup</small>
+      <div id="history"></div>
+      <button id="backup">Exporter / Export</button
+      ><label
+        >Restore backup<input
+          id="restore"
+          type="file"
+          accept=".json,application/json"
+      /></label>
+    </section>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      cats = [
+        "Top",
+        "Bottom",
+        "Dress",
+        "Outerwear",
+        "Shoes",
+        "Hijab",
+        "Bag",
+        "Accessory",
+      ];
+    $("category").innerHTML = cats
+      .map((c) => "<option>" + c + "</option>")
+      .join("");
+    let history = [],
+      plans = {},
+      current = [];
+    let db,
+      items = [],
+      favs = [],
+      lang = "fr",
+      temp = 21,
+      rain = 0,
+      wind = 0;
+    const req = indexedDB.open("mystyle", 1);
+    req.onerror = () =>
+      alert("Local storage unavailable. Try opening the app in Safari.");
+    req.onupgradeneeded = () => req.result.createObjectStore("data");
+    req.onsuccess = () => {
+      let r = req.result
+        .transaction("data")
+        .objectStore("data")
+        .get("wardrobe");
+      r.onerror = () => alert("Could not load wardrobe.");
+      r.onsuccess = () => {
+        db = req.result;
+        items = r.result?.items || [];
+        favs = r.result?.favs || [];
+        plans = r.result?.plans || {};
+        history = r.result?.history || [];
+        prune();
+        invalidate();
+        render();
+      };
+    };
+    let revision = 0;
+    function invalidate() {
+      revision++;
+      current = [];
+      for (let id of ["options", "packing", "tripStatus", "weekStatus"])
+        $(id).replaceChildren();
+      renderSelected();
+    }
+    function prune() {
+      let valid = (ids) =>
+        ids.length && ids.every((id) => items.some((x) => x.id === id));
+      favs = favs.filter(valid);
+      plans = Object.fromEntries(
+        Object.entries(plans).filter(([k, v]) => valid(v)),
+      );
+      history = history
+        .map((h) => ({
+          ...h,
+          ids: h.ids.filter((id) => items.some((x) => x.id === id)),
+        }))
+        .filter((h) => h.ids.length);
+    }
+    function save() {
+      if (!db) return;
+      try {
+        let tx = db.transaction("data", "readwrite");
+        tx.onerror = () =>
+          alert(
+            "Could not save changes. Export a backup and check available storage.",
+          );
+        tx.objectStore("data").put({ items, favs, plans, history }, "wardrobe");
+      } catch {
+        alert("Storage unavailable. Export a backup.");
+      }
+    }
+    function card(x) {
+      let a = document.createElement("article"),
+        im = document.createElement("img");
+      im.src = x.photo;
+      im.loading = "lazy";
+      im.decoding = "async";
+      im.alt = x.category;
+      a.append(im, document.createTextNode(x.category));
+      return a;
+    }
+    function render() {
+      $("closet").replaceChildren();
+      items.forEach((x) => {
+        let a = card(x),
+          b = document.createElement("button");
+        let edit = document.createElement("input");
+        edit.type = "color";
+        edit.value = x.color;
+        edit.onchange = () => {
+          x.color = edit.value;
+          invalidate();
+          save();
+          render();
+        };
+        a.append(edit);
+        let wash = document.createElement("button");
+        wash.textContent = x.wash ? "✓ Clean" : "Laundry";
+        wash.onclick = () => {
+          x.wash = !x.wash;
+          invalidate();
+          save();
+          render();
+        };
+        a.append(wash);
+        b.textContent = "×";
+        b.onclick = () => {
+          if (
+            !confirm(
+              "Remove this item and any saved or planned outfits containing it?",
+            )
+          )
+            return;
+          items = items.filter((y) => y.id !== x.id);
+          prune();
+          invalidate();
+          save();
+          render();
+        };
+        a.append(b);
+        $("closet").append(a);
+      });
+      $("favorites").replaceChildren();
+      favs.forEach((ids, index) => {
+        let d = document.createElement("div");
+        ids
+          .map((id) => items.find((x) => x.id === id))
+          .filter(Boolean)
+          .forEach((x) => d.append(card(x)));
+        let use = document.createElement("button"),
+          remove = document.createElement("button");
+        use.textContent = "Wear this";
+        use.disabled = ids.some((id) => items.find((x) => x.id === id)?.wash);
+        use.onclick = () => {
+          current = ids.slice();
+          renderSelected();
+          showPage(1);
+        };
+        remove.textContent = "Remove";
+        remove.onclick = () => {
+          favs.splice(index, 1);
+          save();
+          render();
+        };
+        d.append(use, remove);
+        $("favorites").append(d);
+      });
+    }
+    async function detectColor(src) {
+      return new Promise((resolve) => {
+        let im = new Image();
+        im.onerror = () => resolve($("color").value);
+        im.onload = () => {
+          try {
+            let c = document.createElement("canvas");
+            c.width = c.height = 48;
+            let ctx = c.getContext("2d");
+            ctx.drawImage(im, 0, 0, 48, 48);
+            let d = ctx.getImageData(0, 0, 48, 48).data,
+              bins = {};
+            for (let y = 10; y < 38; y++)
+              for (let x = 10; x < 38; x++) {
+                let i = (y * 48 + x) * 4;
+                if (d[i + 3] < 128) continue;
+                let k = [d[i], d[i + 1], d[i + 2]]
+                  .map((v) => Math.min(255, Math.round(v / 32) * 32))
+                  .join(",");
+                bins[k] = (bins[k] || 0) + 1;
+              }
+            let k = Object.keys(bins).sort((a, b) => bins[b] - bins[a])[0];
+            resolve(
+              k
+                ? "#" +
+                    k
+                      .split(",")
+                      .map((v) => Number(v).toString(16).padStart(2, "0"))
+                      .join("")
+                : $("color").value,
+            );
+          } catch {
+            resolve($("color").value);
+          }
+        };
+        im.src = src;
+      });
+    }
+    function read(f) {
+      return new Promise((resolve, reject) => {
+        let r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(f);
+      });
+    }
+    $("add").onclick = async () => {
+      if (!db) return;
+      let files = Array.from($("photos").files),
+        batch = [],
+        category = $("category").value,
+        style = $("garmentStyle").value,
+        warmth = $("warmth").value;
+      for (let f of files) {
+        let photo = await smartPhoto(f);
+        batch.push({
+          id: crypto.randomUUID(),
+          photo,
+          category,
+          style,
+          warmth,
+          color: $("autoColor").checked
+            ? await detectColor(photo)
+            : $("color").value,
+        });
+      }
+      items.push(...batch);
+      invalidate();
+      save();
+      render();
+      $("photos").value = "";
+      $("aiStatus").textContent = "";
+    };
+    $("language").onclick = () => {
+      lang = lang === "fr" ? "en" : "fr";
+      document.documentElement.lang = lang;
+      document
+        .querySelectorAll("[data-fr]")
+        .forEach((e) => (e.textContent = e.dataset[lang]));
+      $("language").textContent = lang === "fr" ? "English" : "Français";
+    };
+    async function weatherFetch(url) {
+      let controller = new AbortController(),
+        timer = setTimeout(() => controller.abort(), 6500);
+      try {
+        let res = await fetch(url, { signal: controller.signal });
+        if (!res.ok) throw Error();
+        return res;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    function resetWeather() {
+      temp = 21;
+      wind = rain = 0;
+      $("forecast").textContent =
+        "Assuming mild weather. Tap Weather for a local update.";
+    }
+    $("city").oninput = () => {
+      resetWeather();
+      invalidate();
+    };
+    resetWeather();
+    $("weather").onclick = async () => {
+      resetWeather();
+      let city = $("city").value;
+      try {
+        let g = await weatherFetch(
+          "https://geocoding-api.open-meteo.com/v1/search?count=1&name=" +
+            encodeURIComponent($("city").value),
+        ).then((r) => r.json());
+        let p = g.results[0];
+        let w = await weatherFetch(
+          "https://api.open-meteo.com/v1/forecast?latitude=" +
+            p.latitude +
+            "&longitude=" +
+            p.longitude +
+            "&current=temperature_2m,precipitation,wind_speed_10m",
+        ).then((r) => r.json());
+        if (city !== $("city").value) return;
+        temp = w.current.temperature_2m;
+        rain = w.current.precipitation;
+        wind = w.current.wind_speed_10m;
+        invalidate();
+        $("forecast").textContent =
+          p.name +
+          " · " +
+          temp +
+          "°C · Rain " +
+          w.current.precipitation +
+          " mm · Wind " +
+          w.current.wind_speed_10m +
+          " km/h";
+      } catch (e) {
+        if (city === $("city").value)
+          $("forecast").textContent =
+            "Weather unavailable. Assuming mild weather.";
+      }
+    };
+    function rgb(c) {
+      return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    }
+    function score(a, b) {
+      let x = rgb(a),
+        y = rgb(b);
+      let neutral = (z) => Math.max(...z) - Math.min(...z) < 35;
+      let hue = (z) =>
+        (Math.atan2(Math.sqrt(3) * (z[1] - z[2]), 2 * z[0] - z[1] - z[2]) *
+          180) /
+        Math.PI;
+      let diff = Math.abs(hue(x) - hue(y)) % 360;
+      diff = Math.min(diff, 360 - diff);
+      return neutral(x) || neutral(y)
+        ? 1
+        : Math.max(1 - diff / 90, 0.85 - Math.abs(180 - diff) / 90, 0);
+    }
+    const missing = "Add a dress or a top and bottom. Check laundry too.";
+    function buildLook() {
+      let pick = (c, base) =>
+        items
+          .filter((x) => x.category === c && !x.wash)
+          .map((x) => ({
+            x,
+            s:
+              (base ? score(base.color, x.color) : 0) +
+              contextScore(x) +
+              noveltyScore(x) +
+              paletteScore(x, base) +
+              Math.min(
+                0.45,
+                favs.filter((ids) => ids.includes(x.id)).length * 0.09,
+              ) +
+              Math.random() * 0.6,
+          }))
+          .sort((a, b) => b.s - a.s)[0]?.x;
+      let top = pick("Top"),
+        bottom = top && pick("Bottom", top),
+        dress = pick("Dress");
+      if (!dress && !bottom) return [];
+      let chosen =
+        dress &&
+        (!bottom || $("occasion").value === "Evening" || Math.random() < 0.3)
+          ? [dress]
+          : [top, bottom];
+      let base = chosen[0];
+      for (let c of [
+        ...(temp < 19 ||
+        rain > 0 ||
+        wind > 25 ||
+        $("occasion").value === "Professional"
+          ? ["Outerwear"]
+          : []),
+        "Shoes",
+        "Hijab",
+        "Bag",
+        "Accessory",
+      ]) {
+        let x = pick(c, base);
+        if (x) chosen.push(x);
+      }
+      return chosen.map((x) => x.id);
+    }
+    $("generate").onclick = () => {
+      current = buildLook();
+      $("options").replaceChildren();
+      renderSelected();
+    };
+    if ("serviceWorker" in navigator)
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    const originalRender = render;
+    render = function () {
+      originalRender();
+      $("plans").replaceChildren();
+      for (let [date, ids] of Object.entries(plans).sort()) {
+        let d = document.createElement("div");
+        d.append(document.createTextNode(date));
+        ids
+          .map((id) => items.find((x) => x.id === id))
+          .filter(Boolean)
+          .forEach((x) => d.append(card(x)));
+        let b = document.createElement("button");
+        b.textContent = "×";
+        b.onclick = () => {
+          delete plans[date];
+          save();
+          render();
+        };
+        d.append(b);
+        $("plans").append(d);
+      }
+      $("stats").textContent =
+        items.length +
+        " items · " +
+        items.filter((x) => x.wash).length +
+        " laundry · " +
+        favs.length +
+        " favorites · " +
+        Object.keys(plans).length +
+        " planned days";
+    };
+    $("planSave").onclick = () => {
+      if (!current.length || !$("planDate").value)
+        return alert("Select an outfit and a date first.");
+      plans[$("planDate").value] = current.slice();
+      save();
+      render();
+    };
+    $("backup").onclick = () => {
+      let url = URL.createObjectURL(
+          new Blob([JSON.stringify({ items, favs, plans, history })], {
+            type: "application/json",
+          }),
+        ),
+        a = document.createElement("a");
+      a.href = url;
+      a.download = "mystyle-backup.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    $("restore").onchange = async () => {
+      let file = $("restore").files[0];
+      $("restore").value = "";
+      if (!file || !db || $("add").disabled) return;
+      try {
+        let {
+          items: list,
+          favs: likes = [],
+          plans: calendar = {},
+          history: logs = [],
+        } = JSON.parse(await file.text());
+        let date = (d) => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d),
+          ids = (a) =>
+            Array.isArray(a) && a.every((id) => typeof id === "string");
+        if (
+          !Array.isArray(list) ||
+          new Set(list.map((x) => x.id)).size !== list.length ||
+          !list.every(
+            (x) =>
+              typeof x.id === "string" &&
+              x.id &&
+              typeof x.photo === "string" &&
+              /^data:image\/(jpeg|jpg|png|webp|gif|avif);base64,/i.test(
+                x.photo,
+              ) &&
+              cats.includes(x.category) &&
+              /^#[0-9a-f]{6}$/i.test(x.color),
+          ) ||
+          !Array.isArray(likes) ||
+          !likes.every(ids) ||
+          !Array.isArray(logs) ||
+          !logs.every((h) => date(h.date) && ids(h.ids)) ||
+          !calendar ||
+          typeof calendar !== "object" ||
+          Array.isArray(calendar) ||
+          !Object.entries(calendar).every(([k, v]) => date(k) && ids(v))
+        )
+          throw Error();
+        for (let x of list) {
+          let img = new Image();
+          img.src = x.photo;
+          await img.decode();
+        }
+        if (
+          $("add").disabled ||
+          !confirm(
+            "Replace wardrobe with " + list.length + " items from this backup?",
+          )
+        )
+          return;
+        items = list;
+        favs = likes;
+        plans = calendar;
+        history = logs;
+        prune();
+        invalidate();
+        save();
+        render();
+        showPage(0);
+      } catch {
+        alert("Invalid backup. Your wardrobe was kept.");
+      }
+    };
+    async function preparePhoto(f) {
+      let src = await read(f);
+      return new Promise((resolve, reject) => {
+        let im = new Image();
+        im.onerror = reject;
+        im.onload = () => {
+          try {
+            let c = document.createElement("canvas"),
+              scale = Math.min(1, 800 / Math.max(im.width, im.height));
+            c.width = Math.max(1, Math.round(im.width * scale));
+            c.height = Math.max(1, Math.round(im.height * scale));
+            let ctx = c.getContext("2d");
+            ctx.drawImage(im, 0, 0, c.width, c.height);
+            if ($("cutout").checked) {
+              let w = c.width,
+                h = c.height,
+                d = ctx.getImageData(0, 0, w, h),
+                p = d.data,
+                base = [p[0], p[1], p[2]],
+                seen = new Uint8Array(w * h),
+                q = [];
+              function add(x, y) {
+                if (x < 0 || y < 0 || x >= w || y >= h) return;
+                let j = y * w + x;
+                if (seen[j]) return;
+                seen[j] = 1;
+                let i = j * 4;
+                if (
+                  Math.hypot(
+                    p[i] - base[0],
+                    p[i + 1] - base[1],
+                    p[i + 2] - base[2],
+                  ) < 45
+                ) {
+                  p[i + 3] = 0;
+                  q.push(j);
+                }
+              }
+              for (let x = 0; x < w; x++) {
+                add(x, 0);
+                add(x, h - 1);
+              }
+              for (let y = 0; y < h; y++) {
+                add(0, y);
+                add(w - 1, y);
+              }
+              for (let k = 0; k < q.length; k++) {
+                let j = q[k],
+                  x = j % w,
+                  y = Math.floor(j / w);
+                add(x - 1, y);
+                add(x + 1, y);
+                add(x, y - 1);
+                add(x, y + 1);
+              }
+              ctx.putImageData(d, 0, 0);
+            }
+            resolve(
+              c.toDataURL(
+                $("cutout").checked ? "image/png" : "image/jpeg",
+                0.85,
+              ),
+            );
+          } catch (e) {
+            reject(e);
+          }
+        };
+        im.src = src;
+      });
+    }
+    $("alternatives").onclick = () => {
+      let out = $("options");
+      out.replaceChildren();
+      let seen = new Set();
+      for (let i = 0; i < 30 && seen.size < 3; i++) {
+        let ids = buildLook();
+        if (!ids.length) break;
+        let key = JSON.stringify(ids.slice().sort());
+        if (seen.has(key)) continue;
+        seen.add(key);
+        let d = document.createElement("section");
+        d.append("Look " + seen.size);
+        ids.forEach((id) => d.append(card(items.find((x) => x.id === id))));
+        let b = document.createElement("button");
+        b.textContent = "Select";
+        b.onclick = () => {
+          current = ids.slice();
+          renderSelected();
+          out.replaceChildren();
+          $("outfit").scrollIntoView({ block: "center" });
+        };
+        d.append(b);
+        out.append(d);
+      }
+      if (!seen.size) out.textContent = missing;
+    };
+    const translations = [
+      ["Mon dressing", "My wardrobe"],
+      ["Mon styliste", "My stylist"],
+      ["Planning", "Calendar"],
+      ["Voyage", "Travel"],
+      ["Statistiques", "Statistics"],
+      ["Favoris", "Favorites"],
+    ];
+    let sections = [...document.querySelectorAll("main>section")];
+    let nav = document.createElement("nav");
+    sections.forEach((sec, i) => {
+      sec.id = "page" + i;
+      let b = document.createElement("button");
+      b.onclick = () => sec.scrollIntoView({ behavior: "smooth" });
+      nav.append(b);
+    });
+    document.querySelector("main").insertBefore(nav, sections[0]);
+    let labels = {
+      add: ["Ajouter", "Add"],
+      weather: ["Météo", "Weather"],
+      generate: ["Créer une tenue", "Create outfit"],
+      alternatives: ["3 tenues", "3 outfits"],
+      planSave: ["Planifier la tenue", "Plan outfit"],
+      pack: ["Préparer la valise", "Pack suitcase"],
+      backup: ["Exporter la sauvegarde", "Export backup"],
+    };
+    let catFr = [
+      "Haut",
+      "Bas",
+      "Robe",
+      "Veste / manteau",
+      "Chaussures",
+      "Hijab",
+      "Sac",
+      "Accessoire",
+    ];
+    function translate() {
+      let i = lang === "fr" ? 0 : 1;
+      sections.forEach((sec, j) => {
+        let t = translations[[0, 1, 5, 2, 3, 4][j]];
+        if (t) {
+          sec.querySelector("h2").textContent = t[i];
+          nav.children[j].textContent = t[i];
+        }
+      });
+      Object.entries(labels).forEach(([id, t]) => ($(id).textContent = t[i]));
+      [...$("category").options].forEach((o, j) => {
+        o.value = cats[j];
+        o.textContent = i ? cats[j] : catFr[j];
+      });
+      let occasions = [
+        "Décontracté",
+        "Université",
+        "Professionnel",
+        "Modest fashion",
+        "Soirée",
+      ];
+      [...$("occasion").options].forEach((o, j) => {
+        o.value = ["Casual", "University", "Professional", "Modest", "Evening"][
+          j
+        ];
+        o.textContent = i ? o.value : occasions[j];
+      });
+      document.documentElement.lang = lang;
+      $("language").textContent = i ? "Français" : "English";
+      localStorage.setItem("mystyle-lang", lang);
+    }
+    lang = localStorage.getItem("mystyle-lang") === "en" ? "en" : "fr";
+    $("language").onclick = () => {
+      lang = lang === "fr" ? "en" : "fr";
+      translate();
+      render();
+    };
+    translate();
+    $("locate").onclick = () => {
+      if (!navigator.geolocation) {
+        alert("GPS unavailable");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        async (p) => {
+          try {
+            let w = await weatherFetch(
+              "https://api.open-meteo.com/v1/forecast?latitude=" +
+                p.coords.latitude +
+                "&longitude=" +
+                p.coords.longitude +
+                "&current=temperature_2m,precipitation,wind_speed_10m",
+            ).then((r) => r.json());
+            temp = w.current.temperature_2m;
+            rain = w.current.precipitation;
+            wind = w.current.wind_speed_10m;
+            invalidate();
+            $("forecast").textContent =
+              (lang === "fr" ? "Position actuelle" : "Current location") +
+              " · " +
+              temp +
+              "°C · " +
+              rain +
+              " mm · " +
+              wind +
+              " km/h";
+          } catch {
+            alert("Weather unavailable");
+          }
+        },
+        () => alert("Location permission unavailable"),
+        { timeout: 12000, maximumAge: 300000 },
+      );
+    };
+    function renderSelected() {
+      let out = $("outfit");
+      out.replaceChildren();
+      if (!current.every((id) => items.some((x) => x.id === id && !x.wash)))
+        current = [];
+      $("worn").disabled = !current.length;
+      if (!current.length) {
+        out.textContent = buildLook().length
+          ? "Choose an occasion and tap Create outfit."
+          : missing;
+        return;
+      }
+      current.forEach((id, index) => {
+        let x = items.find((y) => y.id === id),
+          a = card(x),
+          b = document.createElement("button");
+        b.textContent = lang === "fr" ? "Changer" : "Swap";
+        b.onclick = () => {
+          let choices = items.filter(
+            (y) =>
+              y.category === x.category && !y.wash && !current.includes(y.id),
+          );
+          if (!choices.length) {
+            alert(
+              lang === "fr"
+                ? "Aucune alternative disponible"
+                : "No alternative available",
+            );
+            return;
+          }
+          let other = current
+            .map((i) => items.find((y) => y.id === i))
+            .filter((y) => y && y.id !== id);
+          choices.sort((a, b) =>
+            other.reduce(
+              (v, y) => v + score(b.color, y.color) - score(a.color, y.color),
+              0,
+            ),
+          );
+          current[index] = choices[0].id;
+          renderSelected();
+        };
+        a.append(b);
+        out.append(a);
+      });
+      if (current.length) {
+        let b = document.createElement("button");
+        b.textContent = lang === "fr" ? "♡ Enregistrer" : "♡ Save favorite";
+        b.onclick = () => {
+          if (
+            !favs.some(
+              (ids) =>
+                ids.slice().sort().join(",") ===
+                current.slice().sort().join(","),
+            )
+          ) {
+            favs.push(current.slice());
+            save();
+            render();
+          }
+        };
+        out.append(b);
+      }
+    }
+    function contextScore(x) {
+      let target = {
+        Casual: "casual",
+        University: "casual",
+        Professional: "formal",
+        Modest: "modest",
+        Evening: "evening",
+      }[$("occasion").value];
+      return (
+        (x.style === target ? 0.65 : 0) +
+        (temp < 15 && x.warmth === "warm"
+          ? 0.55
+          : temp > 25 && x.warmth === "light"
+            ? 0.55
+            : 0) -
+        (temp > 25 && x.warmth === "warm" ? 0.65 : 0)
+      );
+    }
+    const originalCard = card;
+    card = function (x) {
+      let a = originalCard(x);
+      if (x.wash) a.append(" · Laundry");
+      if (x.style && x.style !== "any") {
+        let t = document.createElement("small");
+        t.textContent = x.style;
+        a.append(t);
+      }
+      return a;
+    };
+    const renderBeforeTags = render;
+    render = function () {
+      renderBeforeTags();
+      [...$("closet").children].forEach((a, i) => {
+        let x = items[i];
+        if (!x) return;
+        for (let [key, values] of [
+          ["category", cats],
+          ["style", ["any", "casual", "formal", "sport", "modest", "evening"]],
+          ["warmth", ["medium", "light", "warm"]],
+        ]) {
+          let select = document.createElement("select");
+          select.setAttribute("aria-label", key);
+          values.forEach((v) => {
+            let o = document.createElement("option");
+            o.value = v;
+            o.textContent = v;
+            select.append(o);
+          });
+          select.value = x[key] || values[0];
+          select.onchange = () => {
+            x[key] = select.value;
+            invalidate();
+            save();
+            render();
+          };
+          a.append(select);
+        }
+      });
+    };
+    let classifierPromise;
+    async function recognizePhoto(file) {
+      if (!classifierPromise)
+        classifierPromise = import(
+          "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.5.2"
+        )
+          .then(async (m) => {
+            m.env.allowLocalModels = false;
+            return m.pipeline(
+              "zero-shot-image-classification",
+              "Xenova/clip-vit-base-patch32",
+              { dtype: "q8", device: "wasm" },
+            );
+          })
+          .catch((e) => {
+            classifierPromise = null;
+            throw e;
+          });
+      let classifier = await classifierPromise;
+      let src = await read(file);
+      let labels = [
+        "a shirt or blouse or sweater",
+        "a pair of trousers or a skirt",
+        "a dress",
+        "a coat or jacket",
+        "a pair of shoes",
+        "a headscarf or hijab",
+        "a handbag",
+        "a fashion accessory",
+      ];
+      let result = await classifier(src, labels);
+      return {
+        category: cats[labels.indexOf(result[0].label)],
+        score: result[0].score,
+      };
+    }
+    $("recognize").onclick = async () => {
+      let file = $("photos").files[0],
+        status = $("aiStatus");
+      if ($("photos").files.length > 1) {
+        status.textContent = "Select one photo for AI category.";
+        return;
+      }
+      if (!file) {
+        status.textContent =
+          lang === "fr" ? "Sélectionne une photo." : "Select a photo first.";
+        return;
+      }
+      $("recognize").disabled = true;
+      status.textContent =
+        lang === "fr"
+          ? "Chargement du modèle IA (première utilisation potentiellement longue)…"
+          : "Loading AI model (first use may take a while)…";
+      try {
+        let r = await recognizePhoto(file);
+        if (file !== $("photos").files[0]) return;
+        if (r.category) {
+          $("category").value = r.category;
+          status.textContent =
+            (lang === "fr" ? "Suggestion : " : "Suggestion: ") +
+            r.category +
+            " · " +
+            Math.round(r.score * 100) +
+            "%";
+        } else throw Error("Unknown category");
+      } catch (e) {
+        status.textContent =
+          lang === "fr"
+            ? "IA indisponible. Choisis la catégorie manuellement."
+            : "AI unavailable. Choose the category manually.";
+      } finally {
+        $("recognize").disabled = false;
+      }
+    };
+    let bgModule;
+    async function smartPhoto(file) {
+      if (!$("aiCutout").checked) return preparePhoto(file);
+      let status = $("cutStatus");
+      status.textContent =
+        lang === "fr" ? "Détourage IA en cours…" : "Removing background…";
+      try {
+        if (!bgModule)
+          bgModule = import(
+            "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm"
+          ).catch((e) => {
+            bgModule = null;
+            throw e;
+          });
+        let m = await bgModule;
+        let blob = await m.removeBackground(file, {
+          model: "isnet_quint8",
+          device: "cpu",
+        });
+        let src = await compressCutout(blob);
+        status.textContent =
+          lang === "fr" ? "Fond supprimé" : "Background removed";
+        return src;
+      } catch (e) {
+        status.textContent =
+          lang === "fr"
+            ? "IA indisponible : photo conservée"
+            : "AI unavailable: original retained";
+        return preparePhoto(file);
+      }
+    }
+    let activePage = 0;
+    const navIcons = ["♧", "✧", "♡", "▦", "▣", "◷"];
+    function showPage(i) {
+      activePage = i;
+      sections.forEach((sec, j) => {
+        sec.hidden = j !== i;
+        nav.children[j].classList.toggle("active", j === i);
+        nav.children[j].setAttribute(
+          "aria-current",
+          j === i ? "page" : "false",
+        );
+      });
+      window.scrollTo(0, 0);
+    }
+    function decorateNav() {
+      [...nav.children].forEach((b, i) => {
+        let label = b.textContent;
+        b.replaceChildren();
+        let icon = document.createElement("span");
+        icon.textContent = navIcons[i];
+        icon.setAttribute("aria-hidden", "true");
+        b.append(icon, document.createTextNode(label));
+        b.onclick = () => showPage(i);
+      });
+      $("tagline").textContent =
+        lang === "fr"
+          ? "Ton dressing, de nouvelles possibilités."
+          : "Your wardrobe, new possibilities.";
+    }
+    const translateBeforeDesign = translate;
+    translate = function () {
+      translateBeforeDesign();
+      decorateNav();
+    };
+    decorateNav();
+    showPage(0);
+    lang = "en";
+    translate();
+    $("language").hidden = true;
+    $("language").style.display = "none";
+    $("cutout").parentElement.lastChild.textContent =
+      " Plain background removal";
+    $("aiCutout").parentElement.lastChild.textContent =
+      " AI background removal (beta)";
+    $("autoColor").parentElement.lastChild.textContent = " Automatic color";
+    $("recognize").textContent = "AI category";
+    $("city").placeholder = "Destination city";
+    $("garmentStyle").options[0].textContent = "Any style";
+    ["Medium", "Light", "Warm"].forEach(
+      (v, i) => ($("warmth").options[i].textContent = v),
+    );
+    cats.forEach((c) => {
+      let o = document.createElement("option");
+      o.value = c;
+      o.textContent = c;
+      $("wardrobeFilter").append(o);
+    });
+    function filterWardrobe() {
+      let q = $("wardrobeSearch").value.trim().toLowerCase(),
+        cat = $("wardrobeFilter").value,
+        a = $("availability").value;
+      [...$("closet").children].forEach((el, i) => {
+        let x = items[i];
+        if (!x) return;
+        el.hidden = !!(
+          (cat && x.category !== cat) ||
+          (a === "clean" && x.wash) ||
+          (a === "wash" && !x.wash) ||
+          (q &&
+            ![x.category, x.style, x.warmth, x.color]
+              .join(" ")
+              .toLowerCase()
+              .includes(q))
+        );
+      });
+    }
+    const renderBeforeSearch = render;
+    render = function () {
+      renderBeforeSearch();
+      filterWardrobe();
+    };
+    $("wardrobeSearch").oninput = filterWardrobe;
+    $("wardrobeFilter").onchange = filterWardrobe;
+    $("availability").onchange = filterWardrobe;
+    function localDay(d) {
+      return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0"),
+      ].join("-");
+    }
+    const renderBeforeHistory = render;
+    render = function () {
+      renderBeforeHistory();
+      let h = $("history"),
+        u = $("usage");
+      h.replaceChildren();
+      u.replaceChildren();
+      let counts = {};
+      history.forEach((entry) =>
+        entry.ids.forEach((id) => (counts[id] = (counts[id] || 0) + 1)),
+      );
+      let ranked = items
+        .slice()
+        .sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0));
+      ranked
+        .filter((x) => counts[x.id])
+        .slice(0, 6)
+        .forEach((x) => {
+          let a = card(x),
+            t = document.createElement("small");
+          t.textContent = "Worn " + counts[x.id] + " times";
+          a.append(t);
+          u.append(a);
+        });
+      if (!u.children.length) u.textContent = "No outfits logged yet.";
+      history
+        .slice(-60)
+        .reverse()
+        .forEach((entry) => {
+          let d = document.createElement("div");
+          d.append(document.createTextNode(entry.date));
+          entry.ids
+            .map((id) => items.find((x) => x.id === id))
+            .filter(Boolean)
+            .forEach((x) => d.append(card(x)));
+          let b = document.createElement("button");
+          b.textContent = "Remove log";
+          b.onclick = () => {
+            history = history.filter((x) => x !== entry);
+            save();
+            render();
+          };
+          d.append(b);
+          h.append(d);
+        });
+      if (!history.length)
+        h.textContent = "Mark an outfit as worn to start your history.";
+    };
+    $("worn").onclick = () => {
+      if (!current.length) {
+        alert("Generate an outfit first.");
+        return;
+      }
+      let date = localDay(new Date()),
+        ids = current.slice();
+      if (
+        history.some(
+          (x) =>
+            x.date === date &&
+            x.ids.slice().sort().join(",") === ids.slice().sort().join(","),
+        )
+      ) {
+        alert("Already logged today.");
+        return;
+      }
+      history.push({ date, ids });
+      save();
+      render();
+      alert("Outfit logged.");
+    };
+    async function dailyForecast(city, start, n) {
+      let g = await weatherFetch(
+        "https://geocoding-api.open-meteo.com/v1/search?count=1&name=" +
+          encodeURIComponent(city),
+      ).then((r) => r.json());
+      if (!g.results?.length) throw Error("City not found");
+      let p = g.results[0],
+        end = new Date(start + "T12:00:00");
+      end.setDate(end.getDate() + n - 1);
+      let q = new URLSearchParams({
+        latitude: p.latitude,
+        longitude: p.longitude,
+        daily:
+          "temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max",
+        timezone: "auto",
+        start_date: start,
+        end_date: localDay(end),
+      });
+      let w = await weatherFetch(
+        "https://api.open-meteo.com/v1/forecast?" + q,
+      ).then((r) => r.json());
+      if (!w.daily) throw Error("Forecast unavailable");
+      return w.daily;
+    }
+    async function planWithWeather(city, start, n, packing) {
+      let status = packing ? $("tripStatus") : $("weekStatus");
+      if (packing) $("packing").replaceChildren();
+      if (!buildLook().length) {
+        status.textContent = missing;
+        return;
+      }
+      status.textContent = "Checking forecast…";
+      let forecast = null,
+        version = revision;
+      try {
+        forecast = await dailyForecast(city, start, n);
+      } catch {}
+      if (version !== revision) {
+        status.textContent = "Wardrobe or settings changed. Try again.";
+        return;
+      }
+      let old = [temp, rain, wind],
+        ids = new Set(),
+        looks = [],
+        used = 0;
+      try {
+        for (let i = 0; i < n; i++) {
+          let d = new Date(start + "T12:00:00");
+          d.setDate(d.getDate() + i);
+          let day = localDay(d);
+          if (!packing && plans[day]) continue;
+          let j = forecast?.time?.indexOf(day) ?? -1;
+          if (
+            j >= 0 &&
+            Number.isFinite(forecast.temperature_2m_max?.[j]) &&
+            Number.isFinite(forecast.temperature_2m_min?.[j])
+          ) {
+            temp =
+              (forecast.temperature_2m_max[j] +
+                forecast.temperature_2m_min[j]) /
+              2;
+            rain = forecast.precipitation_sum?.[j] || 0;
+            wind = forecast.wind_speed_10m_max?.[j] || 0;
+            used++;
+          } else {
+            temp = 21;
+            rain = wind = 0;
+          }
+          let look = buildLook();
+          if (!look.length) break;
+          look.forEach((id) => ids.add(id));
+          looks.push({ day, ids: look });
+          if (!packing) plans[day] = look;
+        }
+      } finally {
+        [temp, rain, wind] = old;
+      }
+      if (!looks.length) {
+        status.textContent = "All seven days are already planned.";
+        return;
+      }
+      if (packing) {
+        let out = $("packing");
+        out.replaceChildren();
+        let summary = document.createElement("p");
+        summary.textContent =
+          looks.length + " daily looks · " + ids.size + " unique items";
+        out.append(summary);
+        ids.forEach((id) => {
+          let x = items.find((y) => y.id === id);
+          if (!x) return;
+          let a = card(x),
+            label = document.createElement("label"),
+            check = document.createElement("input");
+          check.type = "checkbox";
+          label.append(check, " Packed");
+          a.append(label);
+          out.append(a);
+        });
+      } else {
+        save();
+        render();
+      }
+      status.textContent =
+        (packing ? "" : looks.length + " new days planned. ") +
+        (used === looks.length
+          ? "Daily forecast used."
+          : used
+            ? "No forecast for " +
+              (looks.length - used) +
+              " days. Assuming mild weather."
+            : "Forecast unavailable. Assuming mild weather.");
+    }
+    $("tripStart").value = localDay(new Date());
+    $("pack").onclick = async () => {
+      let b = $("pack");
+      b.disabled = true;
+      try {
+        await planWithWeather(
+          $("tripCity").value || $("city").value,
+          $("tripStart").value || localDay(new Date()),
+          Math.max(1, Math.min(30, Math.floor(Number($("days").value) || 1))),
+          true,
+        );
+      } finally {
+        b.disabled = false;
+      }
+    };
+    $("week").onclick = async () => {
+      let b = $("week");
+      b.disabled = true;
+      try {
+        await planWithWeather($("city").value, localDay(new Date()), 7, false);
+      } finally {
+        b.disabled = false;
+      }
+    };
+    function noveltyScore(x) {
+      if (!$("rediscover").checked) return 0;
+      let recent = history.slice(-7).filter((h) => h.ids.includes(x.id)).length;
+      let planned = Object.entries(plans).filter(
+        ([day, ids]) => day >= localDay(new Date()) && ids.includes(x.id),
+      ).length;
+      return (
+        0.35 / (1 + recent) - Math.min(0.6, recent * 0.12 + planned * 0.08)
+      );
+    }
+    const renderBeforeRediscover = render;
+    render = function () {
+      renderBeforeRediscover();
+      let out = $("forgotten");
+      out.replaceChildren();
+      let counts = new Map();
+      history.forEach((h) =>
+        h.ids.forEach((id) => counts.set(id, (counts.get(id) || 0) + 1)),
+      );
+      let candidates = items
+        .filter((x) => !x.wash)
+        .sort((a, b) => (counts.get(a.id) || 0) - (counts.get(b.id) || 0))
+        .slice(0, 6);
+      candidates.forEach((x) => {
+        let a = card(x),
+          t = document.createElement("small");
+        t.textContent = (counts.get(x.id) || 0) + " logged wears";
+        a.append(t);
+        out.append(a);
+      });
+      if (!candidates.length)
+        out.textContent = "Add clothes to discover more combinations.";
+    };
+    const paletteSets = {
+      pastel: ["#e8bfc9", "#d6cce7", "#c1d9c3", "#f4e5c3", "#d1e3ee"],
+      quiet: ["#faf7f0", "#d6c8b6", "#a99a87", "#514a42", "#252525"],
+      earth: ["#e5d3b3", "#b97b59", "#8c9470", "#6d7651", "#74533c"],
+    };
+    function paletteScore(x, base) {
+      let mode = $("paletteMode").value,
+        a = rgb(x.color);
+      if (paletteSets[mode]) {
+        let distance = Math.min(
+          ...paletteSets[mode].map((c) =>
+            Math.hypot(...rgb(c).map((v, i) => v - a[i])),
+          ),
+        );
+        return 0.8 - distance / 220;
+      }
+      if (!base || mode === "auto") return 0;
+      let b = rgb(base.color),
+        h = (z) =>
+          (Math.atan2(Math.sqrt(3) * (z[1] - z[2]), 2 * z[0] - z[1] - z[2]) *
+            180) /
+          Math.PI;
+      let d = Math.abs(h(a) - h(b)) % 360;
+      d = Math.min(d, 360 - d);
+      if (
+        Math.max(...a) - Math.min(...a) < 25 ||
+        Math.max(...b) - Math.min(...b) < 25
+      )
+        return 0.2;
+      return mode === "mono"
+        ? 0.8 - d / 180
+        : mode === "complement"
+          ? 0.8 - Math.abs(180 - d) / 180
+          : 0;
+    }
+    function paintPalette() {
+      let out = $("palettePreview");
+      out.replaceChildren();
+      let mode = $("paletteMode").value,
+        colors =
+          paletteSets[mode] ||
+          current
+            .map((id) => items.find((x) => x.id === id)?.color)
+            .filter(Boolean);
+      colors.forEach((c) => {
+        let b = document.createElement("span");
+        b.style.background = c;
+        b.title = c;
+        b.setAttribute("aria-label", c);
+        out.append(b);
+      });
+    }
+    $("paletteMode").onchange = () => {
+      localStorage.setItem("mystyle-palette", $("paletteMode").value);
+      paintPalette();
+    };
+    $("paletteMode").value = localStorage.getItem("mystyle-palette") || "auto";
+    if (!$("paletteMode").value) $("paletteMode").value = "auto";
+    const renderPaletteSelected = renderSelected;
+    renderSelected = function () {
+      renderPaletteSelected();
+      paintPalette();
+    };
+    paintPalette();
+    [...nav.children].forEach((b, i) => {
+      b.lastChild.textContent = [
+        "Closet",
+        "Stylist",
+        "Saved",
+        "Plan",
+        "Travel",
+        "Stats",
+      ][i];
+    });
+    $("city").placeholder = "City";
+    $("planDate").value = localDay(new Date());
+    async function compressCutout(blob) {
+      let src = await read(blob);
+      return new Promise((resolve) => {
+        let im = new Image();
+        im.onerror = () => resolve(src);
+        im.onload = () => {
+          try {
+            let c = document.createElement("canvas"),
+              k = Math.min(1, 800 / Math.max(im.width, im.height));
+            c.width = Math.max(1, Math.round(im.width * k));
+            c.height = Math.max(1, Math.round(im.height * k));
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            let result = c.toDataURL("image/webp", 0.85);
+            resolve(result.length < src.length ? result : src);
+          } catch {
+            resolve(src);
+          }
+        };
+        im.src = src;
+      });
+    }
+    const addBeforeGuard = $("add").onclick;
+    $("add").onclick = async () => {
+      let b = $("add");
+      if (!db) {
+        alert("Storage is not ready.");
+        return;
+      }
+      if (!$("photos").files.length) {
+        alert("Select a clothing photo first.");
+        return;
+      }
+      b.disabled = true;
+      b.textContent = "Adding…";
+      try {
+        await addBeforeGuard();
+      } catch {
+        alert("Could not finish importing photos. Please try again.");
+        save();
+        render();
+      } finally {
+        b.disabled = false;
+        b.textContent = "Add";
+      }
+    };
+    $("color").hidden = true;
+    $("autoColor").onchange = () => {
+      $("color").hidden = $("autoColor").checked;
+    };
+    for (let id of ["occasion", "rediscover", "paletteMode"])
+      $(id).addEventListener("change", invalidate);
+    for (let id of ["tripCity", "tripStart", "days"])
+      $(id).addEventListener("input", () => {
+        revision++;
+        $("packing").replaceChildren();
+        $("tripStatus").replaceChildren();
+      });
+  </script>
+</html>
